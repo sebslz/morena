@@ -1,0 +1,16 @@
+{
+  "name": "novedades-tabasco",
+  "version": "1.0.0",
+  "description": "MVP landing del medio Novedades Tabasco",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "compression": "^1.7.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
