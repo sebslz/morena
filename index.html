@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novedades Tabasco — Noticias y Análisis del Movimiento</title>
+  <meta name="description" content="Plataforma binacional digital de noticias, análisis y opinión cercana al Movimiento. Política, gobierno, estados, economía y cultura." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;900&family=Saira+Extra+Condensed:wght@600;700;800&family=Source+Serif+Pro:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --guinda: #8B1F3D;
+      --guinda-oscuro: #5D1228;
+      --guinda-claro: #B0345A;
+      --negro: #1a1a1a;
+      --gris-900: #2b2b2b;
+      --gris-700: #4a4a4a;
+      --gris-500: #8a8a8a;
+      --gris-300: #d6d6d6;
+      --gris-100: #f4f4f4;
+      --blanco: #ffffff;
+      --amarillo: #f5c518;
+
+      --fuente-sans: 'Libre Franklin', system-ui, -apple-system, sans-serif;
+      --fuente-condensed: 'Saira Extra Condensed', 'Libre Franklin', sans-serif;
+      --fuente-serif: 'Source Serif Pro', Georgia, serif;
+
+      --max: 1280px;
+      --pad: 20px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--fuente-sans);
+      color: var(--negro);
+      background: var(--blanco);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--guinda); }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* ========== BARRA SUPERIOR ========== */
+    .barra-superior {
+      background: var(--negro);
+      color: var(--blanco);
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+    .barra-superior .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 8px var(--pad);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .barra-superior .fecha { text-transform: uppercase; opacity: .8; }
+    .barra-superior .ticker {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+    .barra-superior .ticker span { animation: ticker 35s linear infinite; display: inline-block; padding-left: 100%; }
+    .barra-superior .ticker em { color: var(--amarillo); font-style: normal; font-weight: 700; margin: 0 12px; }
+    @keyframes ticker { to { transform: translateX(-100%); } }
+    .barra-superior .redes { display: flex; gap: 14px; }
+    .barra-superior .redes a { opacity: .85; }
+    .barra-superior .redes a:hover { opacity: 1; color: var(--amarillo); }
+
+    /* ========== HEADER ========== */
+    .header {
+      background: var(--guinda);
+      color: var(--blanco);
+      border-bottom: 4px solid var(--guinda-oscuro);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    }
+    .header .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px var(--pad);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--blanco);
+    }
+    .logo .marca {
+      font-family: var(--fuente-condensed);
+      font-weight: 800;
+      font-size: 32px;
+      line-height: 1;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    .logo .marca em {
+      font-style: normal;
+      color: var(--amarillo);
+    }
+    .logo .sub {
+      display: block;
+      font-size: 10px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      opacity: .85;
+      margin-top: 2px;
+    }
+    .logo svg { flex-shrink: 0; }
+
+    .nav-principal {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .nav-principal a {
+      font-family: var(--fuente-condensed);
+      font-weight: 700;
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      padding: 6px 12px;
+      border-radius: 3px;
+      transition: background .15s;
+    }
+    .nav-principal a:hover { background: rgba(255,255,255,.12); color: var(--blanco); }
+    .nav-principal a.activo { background: var(--guinda-oscuro); }
+
+    .acciones {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-buscar, .btn-menu {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,.4);
+      color: var(--blanco);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s;
+    }
+    .btn-buscar:hover, .btn-menu:hover { background: var(--blanco); color: var(--guinda); }
+    .btn-suscribir {
+      background: var(--amarillo);
+      color: var(--negro);
+      border: none;
+      padding: 9px 16px;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .btn-suscribir:hover { background: #fff; }
+    .btn-menu { display: none; }
+
+    /* ========== BREAKING NEWS BAR ========== */
+    .breaking {
+      background: var(--guinda-oscuro);
+      color: var(--blanco);
+      padding: 10px var(--pad);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .breaking .tag {
+      background: var(--amarillo);
+      color: var(--negro);
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .breaking .tag::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      background: var(--amarillo);
+      border-radius: 50%;
+      animation: pulso 1.4s infinite;
+    }
+    @keyframes pulso {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .3; }
+    }
+    .breaking .titular {
+      font-weight: 600;
+      font-size: 14px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    /* ========== PORTADA ========== */
+    .portada {
+      max-width: var(--max);
+      margin: 28px auto;
+      padding: 0 var(--pad);
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 28px;
+    }
+
+    .nota-principal {
+      position: relative;
+      background: var(--negro);
+      border-radius: 4px;
+      overflow: hidden;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .nota-principal img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .65;
+    }
+    .nota-principal::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.95) 0%, rgba(0,0,0,.5) 50%, transparent 100%);
+    }
+    .nota-principal .contenido {
+      position: relative;
+      z-index: 2;
+      padding: 32px;
+      color: var(--blanco);
+    }
+    .nota-principal .seccion {
+      background: var(--guinda);
+      padding: 5px 12px;
+      font-family: var(--fuente-condensed);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+    .nota-principal h1 {
+      font-family: var(--fuente-condensed);
+      font-weight: 800;
+      font-size: 44px;
+      line-height: 1.05;
+      margin: 0 0 14px;
+      letter-spacing: -.01em;
+    }
+    .nota-principal .bajada {
+      font-size: 17px;
+      opacity: .92;
+      max-width: 620px;
+      line-height: 1.45;
+      margin: 0 0 18px;
+    }
+    .nota-principal .meta {
+      font-size: 13px;
+      opacity: .8;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .nota-principal .meta .autor { font-weight: 700; color: var(--amarillo); }
+
+    .top-stories {
+      background: var(--gris-100);
+      border-top: 4px solid var(--guinda);
+      padding: 20px;
+    }
+    .top-stories h3 {
+      font-family: var(--fuente-condensed);
+      font-weight: 800;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--gris-300);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .top-stories h3::before {
+      content: '';
+      width: 4px;
+      height: 22px;
+      background: var(--guinda);
+    }
+    .top-stories ol {
+      list-style: none;
+      counter-reset: lista;
+      padding: 0;
+      margin: 0;
+    }
+    .top-stories li {
+      counter-increment: lista;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--gris-300);
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .top-stories li:last-child { border-bottom: none; }
+    .top-stories li::before {
+      content: counter(lista);
+      font-family: var(--fuente-condensed);
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--guinda);
+      line-height: 1;
+    }
+    .top-stories li a {
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.35;
+      display: block;
+    }
+    .top-stories li .cat {
+      display: block;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--guinda);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    /* ========== SECCIONES ========== */
+    .seccion-bloque {
+      max-width: var(--max);
+      margin: 40px auto;
+      padding: 0 var(--pad);
+    }
+    .titulo-seccion {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--negro);
+    }
+    .titulo-seccion h2 {
+      font-family: var(--fuente-condensed);
+      font-weight: 800;
+      font-size: 32px;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      margin: 0;
+      padding-left: 16px;
+      border-left: 6px solid var(--guinda);
+      line-height: 1;
+    }
+    .titulo-seccion a {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--guinda);
+    }
+    .titulo-seccion a:hover { color: var(--guinda-oscuro); text-decoration: underline; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--blanco);
+      transition: transform .2s;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .card .img-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: var(--gris-100);
+      margin-bottom: 14px;
+    }
+    .card .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+    .card:hover .img-wrap img { transform: scale(1.04); }
+    .card .img-wrap .etiqueta {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--guinda);
+      color: var(--blanco);
+      font-family: var(--fuente-condensed);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+    }
+    .card h3 {
+      font-family: var(--fuente-condensed);
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1.15;
+      margin: 0 0 8px;
+    }
+    .card h3 a:hover { color: var(--guinda); }
+    .card p {
+      font-size: 14px;
+      color: var(--gris-700);
+      margin: 0 0 10px;
+      line-height: 1.5;
+    }
+    .card .pie {
+      font-size: 12px;
+      color: var(--gris-500);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .card .pie .autor { color: var(--guinda); font-weight: 700; }
+
+    /* Variante destacada en sección */
+    .seccion-destacada {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 28px;
+    }
+    .seccion-destacada .principal .img-wrap { aspect-ratio: 16 / 9; }
+    .seccion-destacada .principal h3 { font-size: 30px; }
+    .seccion-destacada .principal p { font-size: 16px; }
+    .seccion-destacada .secundarias {
+      display: grid;
+      gap: 18px;
+    }
+    .seccion-destacada .secundarias .card {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--gris-300);
+    }
+    .seccion-destacada .secundarias .card:last-child { border-bottom: none; padding-bottom: 0; }
+    .seccion-destacada .secundarias .img-wrap { margin: 0; aspect-ratio: 1 / 1; }
+    .seccion-destacada .secundarias h3 { font-size: 17px; }
+    .seccion-destacada .secundarias p { display: none; }
+
+    /* ========== OPINIÓN ========== */
+    .opinion {
+      background: var(--gris-100);
+      padding: 40px 0;
+    }
+    .opinion .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--pad);
+    }
+    .opinion .grid-opinion {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .columna {
+      background: var(--blanco);
+      padding: 22px;
+      border-top: 4px solid var(--guinda);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .columna .autor-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .columna .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--guinda);
+    }
+    .columna .nombre {
+      font-family: var(--fuente-condensed);
+      font-weight: 800;
+      font-size: 18px;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: var(--guinda);
+    }
+    .columna .rol {
+      font-size: 11px;
+      color: var(--gris-500);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .columna h4 {
+      font-family: var(--fuente-serif);
+      font-size: 20px;
+      line-height: 1.25;
+      margin: 0;
+      font-style: italic;
+      font-weight: 600;
+    }
+    .columna h4 a:hover { color: var(--guinda); }
+    .columna .fecha-col { font-size: 12px; color: var(--gris-500); margin-top: auto; }
+
+    /* ========== VIDEOS ========== */
+    .videos {
+      max-width: var(--max);
+      margin: 40px auto;
+      padding: 0 var(--pad);
+    }
+    .grid-videos {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+    .video-principal {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--negro);
+      overflow: hidden;
+    }
+    .video-principal img { width: 100%; height: 100%; object-fit: cover; opacity: .75; }
+    .video-principal .play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 84px;
+      height: 84px;
+      background: var(--guinda);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(139,31,61,.6);
+      transition: transform .2s;
+    }
+    .video-principal:hover .play { transform: translate(-50%, -50%) scale(1.08); }
+    .video-principal .info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 20px;
+      color: var(--blanco);
+      background: linear-gradient(to top, rgba(0,0,0,.9), transparent);
+    }
+    .video-principal .info h3 {
+      font-family: var(--fuente-condensed);
+      font-weight: 800;
+      font-size: 26px;
+      margin: 0 0 4px;
+      text-transform: uppercase;
+    }
+    .video-principal .info .programa {
+      font-size: 12px;
+      color: var(--amarillo);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .videos-lista {
+      display: grid;
+      gap: 14px;
+    }
+    .video-mini {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 12px;
+      background: var(--gris-100);
+      padding: 10px;
+      transition: background .15s;
+    }
+    .video-mini:hover { background: var(--gris-300); }
+    .video-mini .thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--negro);
+    }
+    .video-mini .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .video-mini .thumb::after {
+      content: '▶';
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      background: rgba(0,0,0,.7);
+      color: var(--blanco);
+      font-size: 10px;
+      padding: 1px 5px;
+    }
+    .video-mini h4 {
+      font-family: var(--fuente-condensed);
+      font-weight: 700;
+      font-size: 15px;
+      margin: 0;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+    .video-mini .duracion {
+      font-size: 11px;
+      color: var(--gris-500);
+      margin-top: 4px;
+    }
+
+    /* ========== BANNER CTA EDITOR ========== */
+    .cta-editor {
+      background: linear-gradient(135deg, var(--guinda) 0%, var(--guinda-oscuro) 100%);
+      color: var(--blanco);
+      padding: 50px 0;
+      text-align: center;
+      margin: 40px 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-editor::before, .cta-editor::after {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+    }
+    .cta-editor::before { top: -100px; left: -100px; }
+    .cta-editor::after { bottom: -100px; right: -100px; }
+    .cta-editor .wrap {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 var(--pad);
+    }
+    .cta-editor h2 {
+      font-family: var(--fuente-condensed);
+      font-weight: 800;
+      font-size: 36px;
+      margin: 0 0 12px;
+      text-transform: uppercase;
+    }
+    .cta-editor p {
+      font-size: 17px;
+      opacity: .92;
+      margin: 0 0 24px;
+    }
+    .cta-editor .botones {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .cta-editor .btn {
+      padding: 14px 28px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      font-size: 14px;
+      border-radius: 3px;
+      transition: all .15s;
+    }
+    .cta-editor .btn-primario {
+      background: var(--amarillo);
+      color: var(--negro);
+      border: 2px solid var(--amarillo);
+    }
+    .cta-editor .btn-primario:hover { background: var(--blanco); border-color: var(--blanco); color: var(--guinda); }
+    .cta-editor .btn-secundario {
+      background: transparent;
+      color: var(--blanco);
+      border: 2px solid rgba(255,255,255,.6);
+    }
+    .cta-editor .btn-secundario:hover { background: var(--blanco); color: var(--guinda); border-color: var(--blanco); }
+
+    /* ========== LO ÚLTIMO ========== */
+    .ultimo {
+      max-width: var(--max);
+      margin: 40px auto;
+      padding: 0 var(--pad);
+    }
+    .ultimo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px 24px;
+    }
+    .item-ultimo {
+      padding: 14px 0;
+      border-top: 2px solid var(--gris-300);
+    }
+    .item-ultimo .hora {
+      font-family: var(--fuente-condensed);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--guinda);
+      letter-spacing: .05em;
+    }
+    .item-ultimo .titulo {
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 4px;
+      line-height: 1.35;
+      display: block;
+    }
+    .item-ultimo .seccion-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--gris-500);
+      letter-spacing: .08em;
+      margin-top: 4px;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: var(--negro);
+      color: var(--blanco);
+      padding: 50px 0 20px;
+      margin-top: 50px;
+    }
+    .footer .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--pad);
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--gris-700);
+    }
+    .footer-top h5 {
+      font-family: var(--fuente-condensed);
+      font-weight: 800;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin: 0 0 16px;
+      color: var(--amarillo);
+    }
+    .footer-top ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-top ul a {
+      font-size: 14px;
+      opacity: .8;
+    }
+    .footer-top ul a:hover { color: var(--amarillo); opacity: 1; }
+    .footer-marca .marca {
+      font-family: var(--fuente-condensed);
+      font-weight: 800;
+      font-size: 28px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .footer-marca .marca em { font-style: normal; color: var(--amarillo); }
+    .footer-marca p {
+      font-size: 14px;
+      opacity: .75;
+      line-height: 1.6;
+      margin: 0 0 18px;
+    }
+    .footer-apps {
+      display: flex;
+      gap: 10px;
+    }
+    .footer-apps a {
+      background: var(--guinda);
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 3px;
+      letter-spacing: .04em;
+    }
+    .footer-apps a:hover { background: var(--guinda-claro); color: var(--blanco); }
+    .footer-redes {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .footer-redes a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--gris-700);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s;
+    }
+    .footer-redes a:hover { background: var(--guinda); border-color: var(--guinda); color: var(--blanco); }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      opacity: .6;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      .nav-principal { display: none; }
+      .btn-menu { display: inline-flex; }
+      .header .wrap { grid-template-columns: auto 1fr; }
+      .acciones .btn-suscribir { display: none; }
+      .portada, .grid-3, .seccion-destacada, .grid-videos, .ultimo-grid, .opinion .grid-opinion {
+        grid-template-columns: 1fr;
+      }
+      .opinion .grid-opinion { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .ultimo-grid { grid-template-columns: 1fr 1fr; }
+      .nota-principal h1 { font-size: 32px; }
+      .nota-principal { min-height: 420px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .barra-superior .fecha { display: none; }
+      .grid-3, .opinion .grid-opinion, .ultimo-grid { grid-template-columns: 1fr; }
+      .seccion-destacada .secundarias .card { grid-template-columns: 100px 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .titulo-seccion h2 { font-size: 24px; }
+      .cta-editor h2 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== BARRA SUPERIOR ========== -->
+  <div class="barra-superior">
+    <div class="wrap">
+      <span class="fecha" id="fecha">JUEVES, 22 DE MAYO DE 2026 · CIUDAD DE MÉXICO</span>
+      <div class="ticker">
+        <span>
+          <em>ÚLTIMO MOMENTO:</em> Sheinbaum encabeza gira por el sureste · <em>· </em> Aprueban en Congreso reforma a Pemex · <em>· </em> Tabasco recibe inversión federal récord en infraestructura · <em>· </em> Convocatoria abierta para Jóvenes Construyendo el Futuro
+        </span>
+      </div>
+      <div class="redes" aria-label="Redes sociales">
+        <a href="#" title="Facebook" aria-label="Facebook">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.6l.4-4h-4v-1.7c0-.9.2-1.3 1.1-1.3h2.9v-5h-3.8c-3.6 0-5.2 1.6-5.2 4.6v3.4z"/></svg>
+        </a>
+        <a href="#" title="X" aria-label="X / Twitter">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zM17.083 19.77h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="#" title="YouTube" aria-label="YouTube">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.5c-.3-1-1.1-1.8-2.1-2.1C19.6 4 12 4 12 4s-7.6 0-9.4.4c-1 .3-1.8 1.1-2.1 2.1C.1 8.3.1 12 .1 12s0 3.7.4 5.5c.3 1 1.1 1.8 2.1 2.1 1.8.4 9.4.4 9.4.4s7.6 0 9.4-.4c1-.3 1.8-1.1 2.1-2.1.4-1.8.4-5.5.4-5.5s0-3.7-.4-5.5zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        </a>
+        <a href="#" title="Instagram" aria-label="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.2-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1M12 0C8.7 0 8.3 0 7.1.1 5.8.1 5 .3 4.2.6c-.8.3-1.5.7-2.2 1.4C1.3 2.7.9 3.4.6 4.2.3 5 .1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.1.6 2.9.3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.6.5 2.9.6C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c1.3-.1 2.1-.3 2.9-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.1-.6-2.9-.3-.8-.7-1.5-1.4-2.2-.7-.7-1.4-1.1-2.2-1.4-.8-.3-1.6-.5-2.9-.6C15.7 0 15.3 0 12 0zm0 5.8c-3.4 0-6.2 2.8-6.2 6.2s2.8 6.2 6.2 6.2 6.2-2.8 6.2-6.2-2.8-6.2-6.2-6.2zm0 10.2c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm6.4-11.8c-.8 0-1.4.6-1.4 1.4s.6 1.4 1.4 1.4 1.4-.6 1.4-1.4-.6-1.4-1.4-1.4z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div class="wrap">
+      <a href="#" class="logo" aria-label="Inicio">
+        <svg width="46" height="46" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="48" fill="#fff" stroke="#5D1228" stroke-width="2"/>
+          <text x="50" y="58" text-anchor="middle" font-family="Saira Extra Condensed, Impact, sans-serif" font-size="42" font-weight="900" fill="#8B1F3D">NT</text>
+          <circle cx="50" cy="50" r="44" fill="none" stroke="#f5c518" stroke-width="1.5" stroke-dasharray="2 3"/>
+        </svg>
+        <span>
+          <span class="marca">Novedades<em>Tabasco</em></span>
+          <span class="sub">Plataforma del Movimiento · Noticias y Análisis</span>
+        </span>
+      </a>
+
+      <nav class="nav-principal" aria-label="Navegación principal">
+        <a href="#" class="activo">Inicio</a>
+        <a href="#">Nacional</a>
+        <a href="#">CDMX</a>
+        <a href="#">Estados</a>
+        <a href="#">Política</a>
+        <a href="#">Economía</a>
+        <a href="#">Mundo</a>
+        <a href="#">Opinión</a>
+        <a href="#">Videos</a>
+      </nav>
+
+      <div class="acciones">
+        <button class="btn-buscar" aria-label="Buscar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="btn-suscribir">Suscríbete</button>
+        <button class="btn-menu" aria-label="Menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== BREAKING ========== -->
+  <div style="background: var(--guinda-oscuro);">
+    <div class="breaking">
+      <span class="tag">En vivo</span>
+      <span class="titular">Sheinbaum encabeza esta noche conferencia desde Palacio Nacional · Cobertura especial a las 19:00 hrs</span>
+    </div>
+  </div>
+
+  <!-- ========== PORTADA ========== -->
+  <section class="portada">
+    <article class="nota-principal">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Claudia_Sheinbaum_Pardo_2025.jpg/1280px-Claudia_Sheinbaum_Pardo_2025.jpg" alt="Claudia Sheinbaum" onerror="this.src='https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?w=1200&q=80'">
+      <div class="contenido">
+        <span class="seccion">Nacional</span>
+        <h1>Sheinbaum presenta el Plan México 2030: inversión histórica en sureste y soberanía energética</h1>
+        <p class="bajada">La presidenta detalló los siete ejes del nuevo programa de desarrollo regional, que prevé canalizar 1.2 billones de pesos a estados del sur en los próximos cuatro años.</p>
+        <div class="meta">
+          <span class="autor">Por Redacción NT</span>
+          <span>Hace 35 minutos</span>
+          <span>· 8 min de lectura</span>
+        </div>
+      </div>
+    </article>
+
+    <aside class="top-stories">
+      <h3>Lo más leído</h3>
+      <ol>
+        <li>
+          <a href="#">
+            <span class="cat">CDMX</span>
+            Clara Brugada anuncia ampliación de la Línea 12 del Metro hasta Tláhuac
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <span class="cat">Economía</span>
+            Peso se fortalece frente al dólar tras reunión Sheinbaum–Biden
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <span class="cat">Política</span>
+            Adán Augusto: "El Movimiento sigue unido y rumbo a 2030"
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <span class="cat">Estados</span>
+            Tabasco lidera crecimiento del PIB regional con 5.8% anual
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <span class="cat">Cultura</span>
+            INBA presenta nuevo programa de fomento al cine independiente
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <span class="cat">Internacional</span>
+            México y Brasil acuerdan agenda común para BRICS+
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <span class="cat">Seguridad</span>
+            Bajan 22% homicidios dolosos en el primer trimestre, reporta SSPC
+          </a>
+        </li>
+      </ol>
+    </aside>
+  </section>
+
+  <!-- ========== SECCIÓN NACIONAL ========== -->
+  <section class="seccion-bloque">
+    <div class="titulo-seccion">
+      <h2>Nacional</h2>
+      <a href="#">Ver todas las notas →</a>
+    </div>
+    <div class="seccion-destacada">
+      <article class="card principal">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1591255161297-c0e4cba1fa3a?w=900&q=80" alt="Palacio Nacional" onerror="this.src='https://picsum.photos/seed/palacio/900/600'">
+          <span class="etiqueta">Reforma</span>
+        </div>
+        <h3><a href="#">Aprueba el Senado reforma energética que blinda a Pemex y CFE como empresas del pueblo</a></h3>
+        <p>Con 86 votos a favor, la reforma reconoce el carácter estratégico de los hidrocarburos y consolida la transición hacia energías limpias bajo control del Estado mexicano.</p>
+        <div class="pie">
+          <span class="autor">Mariana López</span>
+          <span>· Hace 1 hora</span>
+        </div>
+      </article>
+
+      <div class="secundarias">
+        <article class="card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=400&q=80" alt="" onerror="this.src='https://picsum.photos/seed/sct/400/400'">
+          </div>
+          <div>
+            <h3><a href="#">Inauguran nuevo tramo del Tren Maya entre Palenque y Escárcega</a></h3>
+            <div class="pie"><span class="autor">Luis Hernández</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1493244040629-496f6d136cc3?w=400&q=80" alt="" onerror="this.src='https://picsum.photos/seed/becas/400/400'">
+          </div>
+          <div>
+            <h3><a href="#">Becas Benito Juárez amplían cobertura a 12.4 millones de estudiantes</a></h3>
+            <div class="pie"><span class="autor">Daniela Ruiz</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=400&q=80" alt="" onerror="this.src='https://picsum.photos/seed/salud/400/400'">
+          </div>
+          <div>
+            <h3><a href="#">IMSS-Bienestar concluye despliegue de 1,200 nuevas clínicas rurales</a></h3>
+            <div class="pie"><span class="autor">Roberto Vega</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SECCIÓN POLÍTICA ========== -->
+  <section class="seccion-bloque">
+    <div class="titulo-seccion">
+      <h2>Política</h2>
+      <a href="#">Ver todas →</a>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=700&q=80" alt="" onerror="this.src='https://picsum.photos/seed/congreso/700/450'">
+          <span class="etiqueta">Cámara baja</span>
+        </div>
+        <h3><a href="#">Mario Delgado presenta agenda legislativa del periodo extraordinario</a></h3>
+        <p>El coordinador parlamentario adelantó que serán siete las iniciativas prioritarias para impulsar el Plan México 2030.</p>
+        <div class="pie"><span class="autor">Andrea Mendoza</span><span>· Hace 2 horas</span></div>
+      </article>
+      <article class="card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=700&q=80" alt="" onerror="this.src='https://picsum.photos/seed/gobernadores/700/450'">
+          <span class="etiqueta">Gobernadores</span>
+        </div>
+        <h3><a href="#">Conago acuerda fondo común para infraestructura hidráulica en el norte</a></h3>
+        <p>Los mandatarios estatales firmaron un convenio histórico de cooperación que beneficiará a 14 entidades del país.</p>
+        <div class="pie"><span class="autor">Sergio Pacheco</span><span>· Hace 3 horas</span></div>
+      </article>
+      <article class="card">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1554224155-3a589877462f?w=700&q=80" alt="" onerror="this.src='https://picsum.photos/seed/leyes/700/450'">
+          <span class="etiqueta">Reforma</span>
+        </div>
+        <h3><a href="#">Sheinbaum firma decreto que crea el Sistema Nacional de Cuidados</a></h3>
+        <p>Será un sistema integral con cobertura universal para infancias, personas mayores y con discapacidad.</p>
+        <div class="pie"><span class="autor">Patricia Soto</span><span>· Hace 4 horas</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== OPINIÓN ========== -->
+  <section class="opinion">
+    <div class="wrap">
+      <div class="titulo-seccion" style="border-color: var(--guinda-oscuro);">
+        <h2>Opinión</h2>
+        <a href="#">Todos los columnistas →</a>
+      </div>
+      <div class="grid-opinion">
+        <article class="columna">
+          <div class="autor-info">
+            <img class="avatar" src="https://i.pravatar.cc/100?img=14" alt="">
+            <div>
+              <div class="nombre">Elena Poniatowska</div>
+              <div class="rol">Periodista</div>
+            </div>
+          </div>
+          <h4><a href="#">"La cuarta transformación no es de una persona, es de un pueblo entero que despertó"</a></h4>
+          <span class="fecha-col">Hace 6 horas</span>
+        </article>
+        <article class="columna">
+          <div class="autor-info">
+            <img class="avatar" src="https://i.pravatar.cc/100?img=12" alt="">
+            <div>
+              <div class="nombre">Pedro Salmerón</div>
+              <div class="rol">Historiador</div>
+            </div>
+          </div>
+          <h4><a href="#">"Las lecciones de Cárdenas que el Plan México 2030 retoma con vigencia"</a></h4>
+          <span class="fecha-col">Ayer</span>
+        </article>
+        <article class="columna">
+          <div class="autor-info">
+            <img class="avatar" src="https://i.pravatar.cc/100?img=44" alt="">
+            <div>
+              <div class="nombre">Laura Esquivel</div>
+              <div class="rol">Escritora</div>
+            </div>
+          </div>
+          <h4><a href="#">"La política cultural del Movimiento: por qué se acabó la era del elitismo"</a></h4>
+          <span class="fecha-col">Ayer</span>
+        </article>
+        <article class="columna">
+          <div class="autor-info">
+            <img class="avatar" src="https://i.pravatar.cc/100?img=33" alt="">
+            <div>
+              <div class="nombre">Jesús Ramírez</div>
+              <div class="rol">Analista político</div>
+            </div>
+          </div>
+          <h4><a href="#">"Lo que la oposición no entiende del nuevo régimen democrático en México"</a></h4>
+          <span class="fecha-col">Hace 2 días</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== VIDEOS ========== -->
+  <section class="videos">
+    <div class="titulo-seccion">
+      <h2>Videos</h2>
+      <a href="#">Ver canal →</a>
+    </div>
+    <div class="grid-videos">
+      <a href="#" class="video-principal">
+        <img src="https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=1200&q=80" alt="" onerror="this.src='https://picsum.photos/seed/conferencia/1200/675'">
+        <div class="play">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="info">
+          <span class="programa">▶ La Mañanera del Pueblo</span>
+          <h3>Conferencia matutina de la Presidenta · 22 de mayo</h3>
+        </div>
+      </a>
+      <div class="videos-lista">
+        <a href="#" class="video-mini">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=300&q=80" alt="" onerror="this.src='https://picsum.photos/seed/v1/300/200'"></div>
+          <div>
+            <h4>Análisis del Plan México 2030</h4>
+            <div class="duracion">12:34 · 84K vistas</div>
+          </div>
+        </a>
+        <a href="#" class="video-mini">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?w=300&q=80" alt="" onerror="this.src='https://picsum.photos/seed/v2/300/200'"></div>
+          <div>
+            <h4>Entrevista con Adán Augusto</h4>
+            <div class="duracion">28:10 · 156K vistas</div>
+          </div>
+        </a>
+        <a href="#" class="video-mini">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1573497019418-b400bb3ab074?w=300&q=80" alt="" onerror="this.src='https://picsum.photos/seed/v3/300/200'"></div>
+          <div>
+            <h4>Reporte semanal del Movimiento</h4>
+            <div class="duracion">18:42 · 62K vistas</div>
+          </div>
+        </a>
+        <a href="#" class="video-mini">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=300&q=80" alt="" onerror="this.src='https://picsum.photos/seed/v4/300/200'"></div>
+          <div>
+            <h4>Tabasco hoy: una entidad en transformación</h4>
+            <div class="duracion">15:08 · 41K vistas</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA EDITOR ========== -->
+  <section class="cta-editor">
+    <div class="wrap">
+      <h2>¿Eres editor o reportero del Movimiento?</h2>
+      <p>Publica tu nota en menos de 2 minutos desde el panel editorial. Diseñado para que cualquier integrante del medio pueda contribuir, sin complicaciones técnicas.</p>
+      <div class="botones">
+        <a href="#" class="btn btn-primario">Acceder al panel editorial</a>
+        <a href="#" class="btn btn-secundario">Solicitar acceso</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LO ÚLTIMO ========== -->
+  <section class="ultimo">
+    <div class="titulo-seccion">
+      <h2>Lo último</h2>
+      <a href="#">Ver más →</a>
+    </div>
+    <div class="ultimo-grid">
+      <article class="item-ultimo">
+        <span class="hora">22:48</span>
+        <a class="titulo" href="#">Concluye reunión bilateral México–Canadá con anuncio de inversión en litio</a>
+        <span class="seccion-tag">Economía</span>
+      </article>
+      <article class="item-ultimo">
+        <span class="hora">22:31</span>
+        <a class="titulo" href="#">Detienen en Sinaloa a generador de violencia tras operativo conjunto</a>
+        <span class="seccion-tag">Seguridad</span>
+      </article>
+      <article class="item-ultimo">
+        <span class="hora">22:17</span>
+        <a class="titulo" href="#">SEP anuncia regreso anticipado a clases por adelantos de calendario escolar</a>
+        <span class="seccion-tag">Educación</span>
+      </article>
+      <article class="item-ultimo">
+        <span class="hora">21:58</span>
+        <a class="titulo" href="#">Pumas gana la final ante Cruz Azul en penales y se corona campeón</a>
+        <span class="seccion-tag">Deportes</span>
+      </article>
+      <article class="item-ultimo">
+        <span class="hora">21:42</span>
+        <a class="titulo" href="#">Banxico mantiene tasa de referencia en 7.5% por tercer mes consecutivo</a>
+        <span class="seccion-tag">Economía</span>
+      </article>
+      <article class="item-ultimo">
+        <span class="hora">21:23</span>
+        <a class="titulo" href="#">Llega a CDMX delegación de la Comunidad Europea para acuerdo migratorio</a>
+        <span class="seccion-tag">Internacional</span>
+      </article>
+      <article class="item-ultimo">
+        <span class="hora">20:55</span>
+        <a class="titulo" href="#">Sembrando Vida amplía meta a 1.5 millones de hectáreas reforestadas</a>
+        <span class="seccion-tag">Medio Ambiente</span>
+      </article>
+      <article class="item-ultimo">
+        <span class="hora">20:31</span>
+        <a class="titulo" href="#">Mara Lezama anuncia nuevo programa de pensión universal en Q. Roo</a>
+        <span class="seccion-tag">Estados</span>
+      </article>
+      <article class="item-ultimo">
+        <span class="hora">20:12</span>
+        <a class="titulo" href="#">UNAM cierra convocatoria 2026 con récord de aspirantes en su historia</a>
+        <span class="seccion-tag">Educación</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-marca">
+          <div class="marca">Novedades<em>Tabasco</em></div>
+          <p>Plataforma digital binacional de noticias, análisis y opinión cercana al Movimiento. Cobertura nacional, regional e internacional las 24 horas.</p>
+          <div class="footer-apps">
+            <a href="#">📱 Google Play</a>
+            <a href="#">🍎 App Store</a>
+          </div>
+          <div class="footer-redes">
+            <a href="#" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.6l.4-4h-4v-1.7c0-.9.2-1.3 1.1-1.3h2.9v-5h-3.8c-3.6 0-5.2 1.6-5.2 4.6v3.4z"/></svg></a>
+            <a href="#" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zM17.083 19.77h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.5c-.3-1-1.1-1.8-2.1-2.1C19.6 4 12 4 12 4s-7.6 0-9.4.4c-1 .3-1.8 1.1-2.1 2.1C.1 8.3.1 12 .1 12s0 3.7.4 5.5c.3 1 1.1 1.8 2.1 2.1 1.8.4 9.4.4 9.4.4s7.6 0 9.4-.4c1-.3 1.8-1.1 2.1-2.1.4-1.8.4-5.5.4-5.5s0-3.7-.4-5.5zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.2-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1M12 0C8.7 0 8.3 0 7.1.1 5.8.1 5 .3 4.2.6c-.8.3-1.5.7-2.2 1.4C1.3 2.7.9 3.4.6 4.2.3 5 .1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.1.6 2.9.3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.6.5 2.9.6C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c1.3-.1 2.1-.3 2.9-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.1-.6-2.9-.3-.8-.7-1.5-1.4-2.2-.7-.7-1.4-1.1-2.2-1.4-.8-.3-1.6-.5-2.9-.6C15.7 0 15.3 0 12 0zm0 5.8c-3.4 0-6.2 2.8-6.2 6.2s2.8 6.2 6.2 6.2 6.2-2.8 6.2-6.2-2.8-6.2-6.2-6.2zm0 10.2c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm6.4-11.8c-.8 0-1.4.6-1.4 1.4s.6 1.4 1.4 1.4 1.4-.6 1.4-1.4-.6-1.4-1.4-1.4z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h5>Secciones</h5>
+          <ul>
+            <li><a href="#">Nacional</a></li>
+            <li><a href="#">CDMX</a></li>
+            <li><a href="#">Estados</a></li>
+            <li><a href="#">Política</a></li>
+            <li><a href="#">Economía</a></li>
+            <li><a href="#">Mundo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Contenido</h5>
+          <ul>
+            <li><a href="#">Opinión</a></li>
+            <li><a href="#">Videos</a></li>
+            <li><a href="#">Reportajes especiales</a></li>
+            <li><a href="#">Newsletter diario</a></li>
+            <li><a href="#">Podcast</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Institucional</h5>
+          <ul>
+            <li><a href="#">Acerca de</a></li>
+            <li><a href="#">Contacto</a></li>
+            <li><a href="#">Código editorial</a></li>
+            <li><a href="#">Aviso de privacidad</a></li>
+            <li><a href="#">Términos y condiciones</a></li>
+            <li><a href="#">Trabaja con nosotros</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Novedades Tabasco Media · Todos los derechos reservados</span>
+        <span>Hecho en México con compromiso social</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Fecha actual en formato español
+    (function() {
+      const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+      const dias = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+      const d = new Date();
+      const txt = `${dias[d.getDay()]}, ${d.getDate()} de ${meses[d.getMonth()]} de ${d.getFullYear()} · Ciudad de México`.toUpperCase();
+      const el = document.getElementById('fecha');
+      if (el) el.textContent = txt;
+    })();
+
+    // Menú móvil (placeholder)
+    document.querySelector('.btn-menu')?.addEventListener('click', () => {
+      const nav = document.querySelector('.nav-principal');
+      if (nav.style.display === 'flex') {
+        nav.style.display = '';
+      } else {
+        nav.style.display = 'flex';
+        nav.style.flexDirection = 'column';
+        nav.style.position = 'absolute';
+        nav.style.top = '100%';
+        nav.style.left = '0';
+        nav.style.right = '0';
+        nav.style.background = 'var(--guinda-oscuro)';
+        nav.style.padding = '14px';
+      }
+    });
+
+    // Buscar (placeholder)
+    document.querySelector('.btn-buscar')?.addEventListener('click', () => {
+      const q = prompt('Buscar en Novedades Tabasco:');
+      if (q) alert('(MVP) Resultados de búsqueda para: ' + q);
+    });
+
+    // Suscribirse (placeholder)
+    document.querySelector('.btn-suscribir')?.addEventListener('click', () => {
+      const email = prompt('Suscríbete al newsletter diario. Tu correo:');
+      if (email) alert('¡Gracias! Te enviaremos las noticias más importantes del día a ' + email);
+    });
+  </script>
+</body>
+</html>
